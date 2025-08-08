@@ -7,13 +7,19 @@ import AssignerDashboard from './_components/AssignerDashboard';
 import InstallerDashboard from './_components/InstallerDashboard';
 import ReviewerDashboard from './_components/ReviewerDashboard';
 
-export default function DashboardPage() {
-  const { user } = useAuth();
+export default function HomePage() {
+  const { user, isLoading } = useAuth();
 
-  if (!user) {
-    return <div>Loading user data...</div>;
+  // Show a loading state while the user's role is being determined
+  if (isLoading || !user) {
+    return (
+      <div className="flex items-center justify-center h-full">
+        <p>Loading Dashboard...</p>
+      </div>
+    );
   }
 
+  // Render the appropriate dashboard based on the user's role
   switch (user.role) {
     case 'Admin':
       return <AdminDashboard />;
@@ -26,6 +32,6 @@ export default function DashboardPage() {
     case 'Reviewer':
       return <ReviewerDashboard />;
     default:
-      return <div>Invalid user role.</div>;
+      return <div>Error: Invalid user role detected. Please contact support.</div>;
   }
 }
